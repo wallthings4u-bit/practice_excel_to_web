@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <title>RPA Practice Form</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 24px auto; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 6px; box-sizing: border-box; }
+    button { margin-top: 16px; padding: 8px 16px; }
+    pre { background: #f4f4f4; padding: 12px; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>依頼登録フォーム（練習用）</h1>
+  <form id="request-form">
+    <label>依頼ID <input id="request_id" name="request_id" type="text" /></label>
+    <label>会社名 <input id="company_name" name="company_name" type="text" /></label>
+    <label>品目 <input id="item_name" name="item_name" type="text" /></label>
+    <label>数量 <input id="quantity" name="quantity" type="text" /></label>
+    <button id="submit_btn" type="submit">登録</button>
+  </form>
+  <pre id="result_log"></pre>
+  <script>
+    const form = document.getElementById("request-form");
+    const log = document.getElementById("result_log");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const row = [
+        document.getElementById("request_id").value,
+        document.getElementById("company_name").value,
+        document.getElementById("item_name").value,
+        document.getElementById("quantity").value,
+      ].join(" | ");
+      log.textContent += row + "\n";
+      form.reset();
+    });
+  </script>
+</body>
+</html>

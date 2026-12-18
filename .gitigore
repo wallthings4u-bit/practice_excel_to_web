@@ -1,0 +1,11 @@
+# ログ・Excel一時ファイル
+*.log
+~$*.xlsx
+
+# Python仮想環境・キャッシュ
+__pycache__/
+.venv/
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db
